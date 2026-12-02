@@ -1,13 +1,12 @@
-
-
 inp = open("day2_input.txt").read()
-#inp = "rybryb"
 
 totalSteps = 0
 
 current = 'r'
 path = ['r', 'o', 'y', 'g', 'b', 'v']
 
+# Define sort order. We want to start at 'r', then go backwards through 'path'
+# r > v > b > g > y > o
 def sortOrder(e):
     match e:
         case 'r': return 0
@@ -18,19 +17,21 @@ def sortOrder(e):
         case 'o': return 5
         
 
-inp = ''.join(sorted(inp, key=sortOrder))
+# Sort the string
+inp = sorted(inp, key=sortOrder)
 print(inp)
 
 
 # Get how many 'steps' it takes to get to the next color in the instruction
 def getSteps(nextStop):
     global current   
-    
+
+    # if the next stop is the same color as what we're already on, return 6 steps (assume we did a full loop).
     if nextStop == current:
         return 6
 
     steps = 0
-
+    # Get the number of steps we need to get to the next color
     while nextStop != current:
 
         steps += 1
@@ -49,4 +50,3 @@ for i in inp:
     totalSteps += getSteps(i)
     
 print ("final: " + str(totalSteps))
-    
